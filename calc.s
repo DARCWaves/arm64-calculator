@@ -9,6 +9,9 @@ tamErro = . - erroDiv
 menos:
 	.ascii "-\n"
 
+newline:
+	.ascii "\n"
+
 .section .bss
 
 buffer:
@@ -186,6 +189,15 @@ Imprimir:
 	ret
 
 Exit:
+
+	mov x8, 64
+	mov x0, 1
+	adr x1, newline
+	mov x2, 1
+	svc 0
+
+	b _start
+
 	mov x8, 93
 	mov x0, 0
 	svc 0
